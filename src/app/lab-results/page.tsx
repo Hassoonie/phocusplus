@@ -2,8 +2,9 @@ import { Container } from "@/components/ui/container";
 import { FileCheck } from "lucide-react";
 
 export const metadata = {
-  title: "Lab Results",
-  description: "View Certificates of Analysis for all Phocus research peptides.",
+  title: "Lab Results — Certificates of Analysis",
+  description: "View and download Certificates of Analysis for all Phocus research peptides. Independent HPLC testing by Janoshik Analytical.",
+  alternates: { canonical: "/lab-results" },
 };
 
 export default function LabResultsPage() {

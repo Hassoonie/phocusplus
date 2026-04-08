@@ -2,8 +2,9 @@ import { Container } from "@/components/ui/container";
 import { Mail, MessageSquare } from "lucide-react";
 
 export const metadata = {
-  title: "Contact",
-  description: "Get in touch with the Phocus team.",
+  title: "Contact Us",
+  description: "Have a question about Phocus products, orders, or lab results? Get in touch with our team.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

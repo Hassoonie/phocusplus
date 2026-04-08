@@ -1,8 +1,9 @@
 import { Container } from "@/components/ui/container";
 
 export const metadata = {
-  title: "About",
-  description: "Learn about Phocus and our commitment to pharmaceutical-grade research peptides.",
+  title: "About Phocus",
+  description: "Learn about Phocus and our commitment to verified, independently tested research peptides.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
@@ -20,8 +21,8 @@ export default function AboutPage() {
           </p>
           <p>
             Every product we offer undergoes comprehensive third-party analysis, including
-            HPLC purity testing, endotoxin screening, and heavy metals analysis. We believe
-            that research integrity starts with compound integrity.
+            HPLC purity testing, endotoxin screening, and heavy metals analysis. Research
+            integrity starts with compound integrity.
           </p>
         </div>
       </Container>
