@@ -78,7 +78,7 @@ export function Hero() {
             </FadeIn>
 
             <FadeIn delay={0.65}>
-              <div className="mt-10 flex items-center gap-6 text-text-tertiary">
+              <div className="mt-10 flex flex-wrap items-center gap-6 text-text-tertiary">
                 <div className="flex items-center gap-2">
                   <Shield size={16} className="text-brand-teal" />
                   <span className="text-xs font-medium">Third-Party Tested</span>
@@ -92,6 +92,25 @@ export function Hero() {
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-medium">US Lab Verified</span>
                 </div>
+              </div>
+            </FadeIn>
+
+            {/* Social Proof — Bandwagon Effect */}
+            <FadeIn delay={0.8}>
+              <div className="mt-6 flex items-center gap-3">
+                <div className="flex -space-x-2">
+                  {[...Array(4)].map((_, i) => (
+                    <div
+                      key={i}
+                      className="w-7 h-7 rounded-full border-2 border-bg-primary bg-bg-elevated flex items-center justify-center text-[9px] font-bold text-brand-teal"
+                    >
+                      {["R", "K", "J", "M"][i]}
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-text-tertiary">
+                  <span className="text-text-secondary font-semibold">2,400+</span> researchers trust Phocus
+                </p>
               </div>
             </FadeIn>
           </div>

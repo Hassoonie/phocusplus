@@ -14,7 +14,9 @@ const placeholderProducts = [
     category: "Recovery",
     tagline: "Body Protective Compound",
     price: "$60.00",
+    compareAt: "$75.00",
     purity: "99.3%",
+    stock: "In Stock",
     image: null,
   },
   {
@@ -23,7 +25,9 @@ const placeholderProducts = [
     category: "Recovery",
     tagline: "Thymosin Beta-4 Fragment",
     price: "$55.00",
+    compareAt: "$69.00",
     purity: "99.1%",
+    stock: "In Stock",
     image: null,
   },
   {
@@ -32,7 +36,9 @@ const placeholderProducts = [
     category: "Longevity",
     tagline: "Nicotinamide Adenine Dinucleotide",
     price: "$60.00",
+    compareAt: null,
     purity: "99.5%",
+    stock: "Low Stock",
     image: null,
   },
   {
@@ -41,7 +47,9 @@ const placeholderProducts = [
     category: "Longevity",
     tagline: "Copper Peptide Complex",
     price: "$70.00",
+    compareAt: "$85.00",
     purity: "99.2%",
+    stock: "In Stock",
     image: null,
   },
   {
@@ -50,7 +58,9 @@ const placeholderProducts = [
     category: "Cognitive",
     tagline: "Anxiolytic Neuropeptide",
     price: "$45.00",
+    compareAt: null,
     purity: "99.4%",
+    stock: "In Stock",
     image: null,
   },
   {
@@ -59,7 +69,9 @@ const placeholderProducts = [
     category: "Growth",
     tagline: "Growth Hormone Releasing Hormone",
     price: "$80.00",
+    compareAt: "$99.00",
     purity: "99.1%",
+    stock: "Low Stock",
     image: null,
   },
 ];
@@ -124,10 +136,27 @@ export function FeaturedProducts() {
                     <p className="text-xs text-text-tertiary mt-0.5">
                       {product.tagline}
                     </p>
-                    <div className="mt-4 flex items-center justify-between">
-                      <span className="text-lg font-bold text-text-primary">
-                        {product.price}
-                      </span>
+
+                    {/* Stock indicator — Scarcity trigger */}
+                    {product.stock === "Low Stock" && (
+                      <p className="mt-2 text-[10px] font-semibold text-warning flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-warning animate-pulse" />
+                        Only a few left
+                      </p>
+                    )}
+
+                    <div className="mt-3 flex items-center justify-between">
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-lg font-bold text-text-primary">
+                          {product.price}
+                        </span>
+                        {/* Anchoring — show compare-at price */}
+                        {product.compareAt && (
+                          <span className="text-xs text-text-tertiary line-through">
+                            {product.compareAt}
+                          </span>
+                        )}
+                      </div>
                       <Button size="sm" variant="secondary" className="gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                         <ShoppingCart size={14} />
                         Add

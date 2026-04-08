@@ -20,7 +20,10 @@ export function Header() {
               key={i}
               className="mx-8 text-xs font-medium tracking-wide text-text-secondary"
             >
-              Pharmaceutical-Grade Research Peptides
+              New Customer?
+              <span className="mx-1 text-brand-teal font-bold">10% off</span>
+              with code
+              <span className="mx-1 font-mono text-brand-teal font-bold">PHOCUS10</span>
               <span className="mx-3 text-brand-teal">|</span>
               99%+ Verified Purity
               <span className="mx-3 text-brand-teal">|</span>
