@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Phocus",
-  tagline: "Pharmaceutical-Grade Peptides",
+  tagline: "Precision Peptides",
   description:
     "Premium research peptides with verified purity. Every batch tested. Every product certified.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://phocusplus.com",
@@ -10,14 +10,6 @@ export const siteConfig = {
     { label: "Lab Results", href: "/lab-results" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
-  ] as const,
-  trust: [
-    { icon: "Shield", label: "Pharmaceutical Grade" },
-    { icon: "FlaskConical", label: "99%+ Verified Purity" },
-    { icon: "Truck", label: "Same-Day Processing" },
-    { icon: "BadgeCheck", label: "Third-Party Tested" },
-    { icon: "Lock", label: "Secure Payments" },
-    { icon: "HeartHandshake", label: "Satisfaction Guaranteed" },
   ] as const,
   loyaltyTiers: [
     { id: "bronze", name: "Bronze", minPoints: 0, multiplier: 1, color: "#CD7F32" },

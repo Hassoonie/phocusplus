@@ -1,6 +1,6 @@
 import { forwardRef, type ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger" | "gradient";
+type Variant = "primary" | "secondary" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -11,15 +11,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<Variant, string> = {
   primary:
-    "bg-accent-primary text-text-primary hover:bg-accent-hover active:bg-accent-active shadow-glow-blue hover:shadow-[0_0_24px_6px_rgba(48,119,188,0.25)] transition-shadow",
+    "brand-gradient-bg text-white hover:opacity-90 shadow-sm hover:shadow-glow-teal transition-all",
   secondary:
-    "bg-transparent border border-border-default text-text-primary hover:border-brand-teal hover:text-brand-teal hover:shadow-glow-teal transition-all",
+    "bg-transparent border border-border-default text-text-primary hover:border-accent-primary hover:text-accent-primary transition-all",
   ghost:
     "bg-transparent text-text-secondary hover:text-text-primary hover:bg-bg-surface transition-colors",
   danger:
-    "bg-error/10 text-error border border-error/20 hover:bg-error/20 transition-colors",
-  gradient:
-    "brand-gradient-bg text-white hover:opacity-90 shadow-glow-purple hover:shadow-[0_0_28px_8px_rgba(156,60,150,0.2)] transition-all",
+    "bg-error/5 text-error border border-error/20 hover:bg-error/10 transition-colors",
 };
 
 const sizeStyles: Record<Size, string> = {
@@ -49,7 +47,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           inline-flex items-center justify-center gap-2 font-semibold
           rounded-pill cursor-pointer select-none
           disabled:opacity-40 disabled:cursor-not-allowed
-          focus-visible:outline-2 focus-visible:outline-brand-teal focus-visible:outline-offset-2
+          focus-visible:outline-2 focus-visible:outline-accent-primary focus-visible:outline-offset-2
           ${variantStyles[variant]}
           ${sizeStyles[size]}
           ${className}

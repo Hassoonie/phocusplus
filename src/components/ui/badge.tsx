@@ -6,7 +6,6 @@ type BadgeVariant =
   | "warning"
   | "error"
   | "teal"
-  | "purple"
   | "blue"
   | "bronze"
   | "silver"
@@ -19,17 +18,16 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: "bg-bg-elevated text-text-secondary border-border-default",
-  success: "bg-success/10 text-success border-success/20",
-  warning: "bg-warning/10 text-warning border-warning/20",
-  error: "bg-error/10 text-error border-error/20",
-  teal: "bg-brand-teal/10 text-brand-teal border-brand-teal/20",
-  purple: "bg-brand-purple/10 text-brand-purple border-brand-purple/20",
-  blue: "bg-accent-primary/10 text-accent-primary border-accent-primary/20",
-  bronze: "bg-tier-bronze/10 text-tier-bronze border-tier-bronze/20",
-  silver: "bg-tier-silver/10 text-tier-silver border-tier-silver/20",
-  gold: "bg-tier-gold/10 text-tier-gold border-tier-gold/20",
-  platinum: "bg-tier-platinum/10 text-tier-platinum border-tier-platinum/20",
+  default: "bg-bg-surface text-text-secondary border-border-default",
+  success: "bg-success/8 text-success border-success/15",
+  warning: "bg-warning/8 text-warning border-warning/15",
+  error: "bg-error/8 text-error border-error/15",
+  teal: "bg-accent-primary/8 text-accent-primary border-accent-primary/15",
+  blue: "bg-brand-blue/8 text-brand-blue border-brand-blue/15",
+  bronze: "bg-tier-bronze/8 text-tier-bronze border-tier-bronze/15",
+  silver: "bg-tier-silver/8 text-tier-silver border-tier-silver/15",
+  gold: "bg-tier-gold/8 text-tier-gold border-tier-gold/15",
+  platinum: "bg-tier-platinum/8 text-tier-platinum border-tier-platinum/15",
 };
 
 const sizeStyles = {

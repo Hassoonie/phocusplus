@@ -1,115 +1,59 @@
 "use client";
 
-import { Star, Quote } from "lucide-react";
-import { Container } from "@/components/ui/container";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations/fade-in";
+import { motion } from "framer-motion";
 
-const testimonials = [
+const quotes = [
   {
+    text: "The purity levels are consistently above what we've seen from other suppliers. Having COAs available before purchase is something we now require.",
     name: "Dr. R. Chen",
-    title: "Research Director",
-    content:
-      "The purity levels are consistently above what we've seen from other suppliers. Having COAs available before purchase is a differentiator we value.",
-    rating: 5,
-    product: "BPC-157",
-    verified: true,
+    role: "Research Director",
   },
   {
+    text: "We switched all our peptide sourcing to Phocus after the first order. The quality and speed haven't dropped once.",
     name: "M. Thompson",
-    title: "Lab Manager",
-    content:
-      "Switched all our peptide sourcing to Phocus after the first order. Same-day processing and the quality is pharmaceutical grade.",
-    rating: 5,
-    product: "NAD+",
-    verified: true,
+    role: "Lab Manager",
   },
   {
+    text: "I can verify batch numbers independently before placing an order. That level of transparency is why I keep coming back.",
     name: "K. Patel",
-    title: "Research Associate",
-    content:
-      "The transparency is unmatched. I can verify batch numbers independently, and the Janoshik COAs give me complete confidence in the compounds.",
-    rating: 5,
-    product: "GHK-Cu",
-    verified: true,
+    role: "Research Associate",
   },
 ];
 
 export function Testimonials() {
   return (
-    <section className="py-20 lg:py-28 border-t border-border-default">
-      <Container>
-        <FadeIn>
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <Badge variant="teal" className="mb-3">
-              Reviews
-            </Badge>
-            <h2 className="text-3xl lg:text-4xl font-bold tracking-tight">
-              Trusted by Researchers
-            </h2>
-            <p className="mt-3 text-text-secondary">
-              See why labs and researchers choose Phocus for their peptide
-              sourcing.
-            </p>
-          </div>
-        </FadeIn>
-
-        <StaggerContainer
-          className="grid md:grid-cols-3 gap-5"
-          staggerDelay={0.1}
+    <section className="py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="text-center text-xs tracking-[0.2em] uppercase text-text-tertiary mb-16"
         >
-          {testimonials.map((t, i) => (
-            <StaggerItem key={i}>
-              <Card glow="teal" className="h-full flex flex-col">
-                {/* Quote icon */}
-                <Quote
-                  size={24}
-                  className="text-brand-teal/20 mb-4 rotate-180"
-                />
+          What researchers are saying
+        </motion.p>
 
-                {/* Stars */}
-                <div className="flex gap-0.5 mb-3">
-                  {Array.from({ length: t.rating }).map((_, j) => (
-                    <Star
-                      key={j}
-                      size={14}
-                      className="fill-warning text-warning"
-                    />
-                  ))}
-                </div>
-
-                {/* Review content */}
-                <p className="text-sm text-text-secondary leading-relaxed flex-1">
-                  &ldquo;{t.content}&rdquo;
-                </p>
-
-                {/* Author */}
-                <div className="mt-5 pt-4 border-t border-border-default flex items-center justify-between">
-                  <div>
-                    <p className="text-sm font-bold text-text-primary">
-                      {t.name}
-                    </p>
-                    <p className="text-[10px] text-text-tertiary">
-                      {t.title}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {t.verified && (
-                      <Badge variant="success" size="sm">
-                        Verified
-                      </Badge>
-                    )}
-                    <Badge variant="default" size="sm">
-                      {t.product}
-                    </Badge>
-                  </div>
-                </div>
-              </Card>
-            </StaggerItem>
+        <div className="grid md:grid-cols-3 gap-12 md:gap-8">
+          {quotes.map((q, i) => (
+            <motion.blockquote
+              key={i}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              className="text-center"
+            >
+              <p className="text-[15px] text-text-secondary leading-[1.75] italic">
+                &ldquo;{q.text}&rdquo;
+              </p>
+              <footer className="mt-6">
+                <p className="text-sm font-semibold text-text-primary">{q.name}</p>
+                <p className="text-xs text-text-tertiary mt-0.5">{q.role}</p>
+              </footer>
+            </motion.blockquote>
           ))}
-        </StaggerContainer>
-      </Container>
+        </div>
+      </div>
     </section>
   );
 }

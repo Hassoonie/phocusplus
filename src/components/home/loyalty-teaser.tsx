@@ -1,114 +1,77 @@
-import Link from "next/link";
-import { Star, ArrowRight, Crown, Zap, Gift } from "lucide-react";
-import { Container } from "@/components/ui/container";
-import { Button } from "@/components/ui/button";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations/fade-in";
+"use client";
 
-const tiers = [
-  {
-    name: "Bronze",
-    color: "text-tier-bronze",
-    bg: "bg-tier-bronze/10",
-    border: "border-tier-bronze/20",
-    multiplier: "1x",
-    icon: Star,
-  },
-  {
-    name: "Silver",
-    color: "text-tier-silver",
-    bg: "bg-tier-silver/10",
-    border: "border-tier-silver/20",
-    multiplier: "1.5x",
-    icon: Zap,
-  },
-  {
-    name: "Gold",
-    color: "text-tier-gold",
-    bg: "bg-tier-gold/10",
-    border: "border-tier-gold/20",
-    multiplier: "2x",
-    icon: Gift,
-  },
-  {
-    name: "Platinum",
-    color: "text-tier-platinum",
-    bg: "bg-tier-platinum/10",
-    border: "border-tier-platinum/20",
-    multiplier: "3x",
-    icon: Crown,
-  },
-];
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 export function LoyaltyTeaser() {
   return (
-    <section className="py-20 lg:py-28">
-      <Container>
-        <div className="text-center max-w-2xl mx-auto">
-          <FadeIn>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-purple/10 border border-brand-purple/20 mb-6">
-              <Crown size={14} className="text-brand-purple" />
-              <span className="text-xs font-semibold text-brand-purple uppercase tracking-wider">
-                Loyalty Program
-              </span>
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <h2 className="text-3xl lg:text-4xl font-bold tracking-tight">
-              Earn Rewards With
-              <br />
-              <span className="brand-gradient-text">Every Purchase</span>
-            </h2>
-          </FadeIn>
-          <FadeIn delay={0.2}>
-            <p className="mt-4 text-text-secondary max-w-md mx-auto">
-              Join Phocus Rewards and earn points on every order. Unlock higher
-              tiers for multiplied earnings, free shipping, and exclusive access.
-            </p>
-          </FadeIn>
-        </div>
-
-        <StaggerContainer
-          className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4"
-          staggerDelay={0.1}
-        >
-          {tiers.map((tier) => {
-            const Icon = tier.icon;
-            return (
-              <StaggerItem key={tier.name}>
-                <div
-                  className={`relative p-6 rounded-card border ${tier.border} ${tier.bg} text-center group hover:scale-[1.02] transition-transform duration-300`}
-                >
-                  <div
-                    className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${tier.bg} ${tier.color} mb-4`}
-                  >
-                    <Icon size={22} />
-                  </div>
-                  <h3 className={`text-lg font-bold ${tier.color}`}>
-                    {tier.name}
-                  </h3>
-                  <p className="mt-2 text-2xl font-bold text-text-primary">
-                    {tier.multiplier}
-                  </p>
-                  <p className="text-xs text-text-tertiary mt-1">
-                    Points Multiplier
-                  </p>
+    <section className="py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+          {/* Tier visual — left */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="space-y-4"
+          >
+            {[
+              { tier: "Bronze", pts: "0+", mult: "1x", active: true },
+              { tier: "Silver", pts: "1,000+", mult: "1.5x", active: false },
+              { tier: "Gold", pts: "5,000+", mult: "2x", active: false },
+              { tier: "Platinum", pts: "15,000+", mult: "3x", active: false },
+            ].map((t) => (
+              <div
+                key={t.tier}
+                className={`flex items-center justify-between py-4 px-5 rounded-lg border transition-colors ${
+                  t.active
+                    ? "border-accent-primary/30 bg-accent-primary/[0.03]"
+                    : "border-border-default hover:border-border-hover"
+                }`}
+              >
+                <div className="flex items-center gap-4">
+                  <span className={`text-sm font-semibold ${t.active ? "text-accent-primary" : "text-text-primary"}`}>
+                    {t.tier}
+                  </span>
+                  <span className="text-xs text-text-tertiary">{t.pts} points</span>
                 </div>
-              </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
+                <span className="text-sm font-mono font-semibold text-text-primary">{t.mult}</span>
+              </div>
+            ))}
+          </motion.div>
 
-        <FadeIn delay={0.5}>
-          <div className="mt-10 text-center">
-            <Link href="/register">
-              <Button variant="gradient">
-                Join Phocus Rewards
-                <ArrowRight size={16} />
-              </Button>
+          {/* Text — right */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="text-center lg:text-right"
+          >
+            <p className="text-xs tracking-[0.2em] uppercase text-text-tertiary mb-4">
+              Phocus Rewards
+            </p>
+            <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+              Every order earns
+              <br />
+              <span className="italic text-accent-primary">points back.</span>
+            </h2>
+            <p className="mt-6 text-text-secondary leading-relaxed max-w-sm ml-auto">
+              Create an account to start earning. Higher tiers unlock free shipping,
+              early access, and bigger multipliers.
+            </p>
+            <Link
+              href="/register"
+              className="inline-flex items-center gap-2 mt-8 brand-gradient-bg text-white text-sm font-semibold px-7 py-3.5 rounded-pill hover:opacity-90 transition-opacity"
+            >
+              Join Phocus Rewards
+              <ArrowRight size={15} />
             </Link>
-          </div>
-        </FadeIn>
-      </Container>
+          </motion.div>
+        </div>
+      </div>
     </section>
   );
 }

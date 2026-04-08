@@ -1,182 +1,101 @@
-import Link from "next/link";
-import { ArrowRight, FlaskConical, ShoppingCart } from "lucide-react";
-import { Container } from "@/components/ui/container";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations/fade-in";
+"use client";
 
-// Placeholder products — will be replaced with database data
-const placeholderProducts = [
-  {
-    slug: "bpc-157",
-    name: "BPC-157",
-    category: "Recovery",
-    tagline: "Body Protective Compound",
-    price: "$60.00",
-    compareAt: "$75.00",
-    purity: "99.3%",
-    stock: "In Stock",
-    image: null,
-  },
-  {
-    slug: "tb-500",
-    name: "TB-500",
-    category: "Recovery",
-    tagline: "Thymosin Beta-4 Fragment",
-    price: "$55.00",
-    compareAt: "$69.00",
-    purity: "99.1%",
-    stock: "In Stock",
-    image: null,
-  },
-  {
-    slug: "nad-plus",
-    name: "NAD+",
-    category: "Longevity",
-    tagline: "Nicotinamide Adenine Dinucleotide",
-    price: "$60.00",
-    compareAt: null,
-    purity: "99.5%",
-    stock: "Low Stock",
-    image: null,
-  },
-  {
-    slug: "ghk-cu",
-    name: "GHK-Cu",
-    category: "Longevity",
-    tagline: "Copper Peptide Complex",
-    price: "$70.00",
-    compareAt: "$85.00",
-    purity: "99.2%",
-    stock: "In Stock",
-    image: null,
-  },
-  {
-    slug: "selank",
-    name: "Selank",
-    category: "Cognitive",
-    tagline: "Anxiolytic Neuropeptide",
-    price: "$45.00",
-    compareAt: null,
-    purity: "99.4%",
-    stock: "In Stock",
-    image: null,
-  },
-  {
-    slug: "cjc-1295",
-    name: "CJC-1295",
-    category: "Growth",
-    tagline: "Growth Hormone Releasing Hormone",
-    price: "$80.00",
-    compareAt: "$99.00",
-    purity: "99.1%",
-    stock: "Low Stock",
-    image: null,
-  },
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowRight, FlaskConical } from "lucide-react";
+import { FadeIn } from "@/components/animations/fade-in";
+
+const products = [
+  { slug: "bpc-157", name: "BPC-157", category: "Recovery", tagline: "Body Protective Compound", price: 60, purity: "99.3%", lowStock: false },
+  { slug: "tb-500", name: "TB-500", category: "Recovery", tagline: "Thymosin Beta-4 Fragment", price: 55, purity: "99.1%", lowStock: false },
+  { slug: "nad-plus", name: "NAD+", category: "Longevity", tagline: "Nicotinamide Adenine Dinucleotide", price: 60, purity: "99.5%", lowStock: true },
+  { slug: "ghk-cu", name: "GHK-Cu", category: "Longevity", tagline: "Copper Peptide Complex", price: 70, purity: "99.2%", lowStock: false },
+  { slug: "selank", name: "Selank", category: "Cognitive", tagline: "Anxiolytic Neuropeptide", price: 45, purity: "99.4%", lowStock: false },
+  { slug: "cjc-1295", name: "CJC-1295", category: "Growth", tagline: "Growth Hormone Releasing Hormone", price: 80, purity: "99.1%", lowStock: true },
 ];
 
 export function FeaturedProducts() {
   return (
-    <section className="py-20 lg:py-28">
-      <Container>
+    <section className="py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        {/* Section header — right-aligned */}
         <FadeIn>
-          <div className="flex items-end justify-between mb-12">
-            <div>
-              <Badge variant="teal" className="mb-3">Featured</Badge>
-              <h2 className="text-3xl lg:text-4xl font-bold tracking-tight">
-                Popular Compounds
-              </h2>
-              <p className="mt-3 text-text-secondary max-w-md">
-                Our most requested research peptides, each independently verified for purity.
-              </p>
-            </div>
-            <Link
-              href="/products"
-              className="hidden sm:flex items-center gap-1.5 text-sm font-medium text-brand-teal hover:text-brand-teal/80 transition-colors"
-            >
-              View All <ArrowRight size={16} />
-            </Link>
+          <div className="text-right mb-16">
+            <p className="text-xs tracking-[0.2em] uppercase text-text-tertiary mb-3">
+              Catalog
+            </p>
+            <h2 className="font-display text-4xl lg:text-5xl tracking-tight">
+              What researchers are ordering
+            </h2>
           </div>
         </FadeIn>
 
-        <StaggerContainer
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-          staggerDelay={0.08}
-        >
-          {placeholderProducts.map((product) => (
-            <StaggerItem key={product.slug}>
-              <Link href={`/products/${product.slug}`} className="block group">
-                <Card hover glow="teal" padding="none" className="overflow-hidden">
-                  {/* Product Image Area */}
-                  <div className="relative aspect-[4/3] bg-bg-elevated flex items-center justify-center overflow-hidden">
-                    <FlaskConical
-                      size={48}
-                      className="text-text-tertiary/30 group-hover:text-brand-teal/30 transition-colors duration-500"
-                    />
-                    {/* Category badge */}
-                    <div className="absolute top-3 left-3">
-                      <Badge variant="teal" size="sm">
-                        {product.category}
-                      </Badge>
-                    </div>
-                    {/* Purity badge */}
-                    <div className="absolute top-3 right-3">
-                      <span className="px-2 py-0.5 rounded-full bg-success/10 text-success text-[10px] font-bold border border-success/20">
-                        {product.purity}
-                      </span>
-                    </div>
+        {/* Product list — clean table-like rows, not cards */}
+        <div className="border-t border-border-default">
+          {products.map((p, i) => (
+            <motion.div
+              key={p.slug}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.06 }}
+            >
+              <Link
+                href={`/products/${p.slug}`}
+                className="group grid grid-cols-12 items-center gap-4 py-6 border-b border-border-default hover:bg-bg-secondary/50 transition-colors px-2 -mx-2 rounded-sm"
+              >
+                {/* Icon + Name */}
+                <div className="col-span-5 sm:col-span-4 flex items-center gap-4">
+                  <div className="w-10 h-10 rounded-lg bg-bg-secondary flex items-center justify-center shrink-0 group-hover:bg-accent-primary/8 transition-colors">
+                    <FlaskConical size={18} className="text-text-tertiary group-hover:text-accent-primary transition-colors" />
                   </div>
-
-                  {/* Product Info */}
-                  <div className="p-5">
-                    <h3 className="text-lg font-bold text-text-primary group-hover:text-brand-teal transition-colors">
-                      {product.name}
-                    </h3>
-                    <p className="text-xs text-text-tertiary mt-0.5">
-                      {product.tagline}
-                    </p>
-
-                    {/* Stock indicator — Scarcity trigger */}
-                    {product.stock === "Low Stock" && (
-                      <p className="mt-2 text-[10px] font-semibold text-warning flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-warning animate-pulse" />
-                        Only a few left
-                      </p>
-                    )}
-
-                    <div className="mt-3 flex items-center justify-between">
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-lg font-bold text-text-primary">
-                          {product.price}
-                        </span>
-                        {/* Anchoring — show compare-at price */}
-                        {product.compareAt && (
-                          <span className="text-xs text-text-tertiary line-through">
-                            {product.compareAt}
-                          </span>
-                        )}
-                      </div>
-                      <Button size="sm" variant="secondary" className="gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <ShoppingCart size={14} />
-                        Add
-                      </Button>
-                    </div>
+                  <div>
+                    <span className="text-base font-semibold group-hover:text-accent-primary transition-colors">
+                      {p.name}
+                    </span>
+                    <span className="block text-xs text-text-tertiary mt-0.5 hidden sm:block">{p.tagline}</span>
                   </div>
-                </Card>
+                </div>
+
+                {/* Category */}
+                <div className="col-span-2 hidden sm:block">
+                  <span className="text-xs text-text-tertiary tracking-wide uppercase">{p.category}</span>
+                </div>
+
+                {/* Purity */}
+                <div className="col-span-2 text-right sm:text-center">
+                  <span className="text-xs font-mono text-success font-semibold">{p.purity}</span>
+                </div>
+
+                {/* Price + low stock */}
+                <div className="col-span-3 sm:col-span-2 text-right flex items-center justify-end gap-3">
+                  {p.lowStock && (
+                    <span className="text-[10px] text-warning font-medium hidden sm:inline-flex items-center gap-1">
+                      <span className="w-1 h-1 rounded-full bg-warning animate-pulse" />
+                      Low stock
+                    </span>
+                  )}
+                  <span className="text-sm font-semibold">${p.price}</span>
+                </div>
+
+                {/* Arrow */}
+                <div className="col-span-2 hidden sm:flex justify-end">
+                  <ArrowRight size={16} className="text-text-tertiary group-hover:text-accent-primary group-hover:translate-x-1 transition-all" />
+                </div>
               </Link>
-            </StaggerItem>
+            </motion.div>
           ))}
-        </StaggerContainer>
+        </div>
 
-        <div className="sm:hidden mt-8 text-center">
-          <Link href="/products">
-            <Button variant="secondary">
-              View All Products <ArrowRight size={16} />
-            </Button>
+        <div className="mt-10 text-center">
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-accent-primary hover:text-accent-hover transition-colors"
+          >
+            View full catalog <ArrowRight size={15} />
           </Link>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

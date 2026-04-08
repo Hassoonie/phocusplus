@@ -26,29 +26,16 @@ export default function LoginPage() {
           </div>
 
           <form className="space-y-4">
-            <Input
-              label="Email"
-              type="email"
-              placeholder="you@example.com"
-              required
-            />
-            <Input
-              label="Password"
-              type="password"
-              placeholder="Enter your password"
-              required
-            />
-            <Button type="submit" variant="gradient" className="w-full">
+            <Input label="Email" type="email" placeholder="you@example.com" required />
+            <Input label="Password" type="password" placeholder="Enter your password" required />
+            <Button type="submit" variant="primary" className="w-full">
               Sign In
             </Button>
           </form>
 
           <div className="mt-6 text-center text-sm text-text-secondary">
             Don&apos;t have an account?{" "}
-            <Link
-              href="/register"
-              className="text-brand-teal hover:text-brand-teal/80 font-medium"
-            >
+            <Link href="/register" className="text-accent-primary hover:text-accent-hover font-medium">
               Create one
             </Link>
           </div>

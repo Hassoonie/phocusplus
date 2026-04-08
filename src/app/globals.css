@@ -1,69 +1,51 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* ── Brand Colors (from Phocus logo gradient) ── */
-  --color-brand-purple: #9C3C96;
-  --color-brand-teal: #5AC7D5;
+  --color-brand-teal: #3BA8B6;
   --color-brand-green: #00A76B;
-  --color-brand-blue: #3077BC;
+  --color-brand-blue: #2C6FA0;
 
-  /* ── Backgrounds ── */
-  --color-bg-primary: #0A1628;
-  --color-bg-secondary: #111D2E;
-  --color-bg-surface: #162236;
-  --color-bg-elevated: #1B2B42;
-  --color-bg-overlay: rgba(10, 22, 40, 0.85);
+  --color-bg-primary: #FAFBFC;
+  --color-bg-secondary: #F2F4F7;
+  --color-bg-surface: #EBEEF3;
+  --color-bg-elevated: #DFE3EA;
+  --color-bg-overlay: rgba(250, 251, 252, 0.92);
+  --color-bg-dark: #101820;
 
-  /* ── Text ── */
-  --color-text-primary: #F0F4F8;
-  --color-text-secondary: #8899AA;
-  --color-text-tertiary: #5A6F82;
-  --color-text-inverse: #0A1628;
+  --color-text-primary: #101820;
+  --color-text-secondary: #4A5568;
+  --color-text-tertiary: #A0AEC0;
+  --color-text-inverse: #FAFBFC;
 
-  /* ── Borders ── */
-  --color-border-default: #1E3048;
-  --color-border-subtle: #162236;
-  --color-border-hover: #2A4060;
-  --color-border-focus: #5AC7D5;
+  --color-border-default: #E2E8F0;
+  --color-border-subtle: #EDF2F7;
+  --color-border-hover: #CBD5E0;
+  --color-border-focus: #3BA8B6;
 
-  /* ── Interactive States ── */
-  --color-accent-primary: #3077BC;
-  --color-accent-hover: #3D8AD4;
-  --color-accent-active: #2766A3;
+  --color-accent-primary: #3BA8B6;
+  --color-accent-hover: #2E8E9B;
+  --color-accent-active: #267A85;
   --color-success: #00A76B;
-  --color-warning: #F5A623;
-  --color-error: #E53E3E;
+  --color-warning: #D69E2E;
+  --color-error: #C53030;
 
-  /* ── Loyalty Tier Colors ── */
-  --color-tier-bronze: #CD7F32;
-  --color-tier-silver: #C0C0C0;
-  --color-tier-gold: #FFD700;
-  --color-tier-platinum: #E5E4E2;
+  --color-tier-bronze: #B87333;
+  --color-tier-silver: #718096;
+  --color-tier-gold: #C6930A;
+  --color-tier-platinum: #4A5568;
 
-  /* ── Spacing ── */
-  --spacing-128: 32rem;
-  --spacing-144: 36rem;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 12px 40px rgba(16, 24, 32, 0.06);
+  --shadow-elevated: 0 4px 24px rgba(16, 24, 32, 0.07);
 
-  /* ── Shadows ── */
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-card-hover: 0 8px 30px rgba(90, 199, 213, 0.08), 0 4px 12px rgba(0, 0, 0, 0.3);
-  --shadow-glow-teal: 0 0 20px 4px rgba(90, 199, 213, 0.15);
-  --shadow-glow-blue: 0 0 20px 4px rgba(48, 119, 188, 0.15);
-  --shadow-glow-purple: 0 0 20px 4px rgba(156, 60, 150, 0.15);
-  --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.4);
+  --radius-pill: 100px;
+  --radius-card: 8px;
+  --radius-input: 6px;
 
-  /* ── Border Radius ── */
-  --radius-pill: 110px;
-  --radius-card: 12px;
-  --radius-input: 8px;
-
-  /* ── Font ── */
   --font-sans: var(--font-inter);
+  --font-display: var(--font-instrument);
 
-  /* ── Animations ── */
-  --animate-marquee: marquee 30s linear infinite;
-  --animate-shimmer: shimmer 2s ease-in-out infinite;
-  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
+  --animate-marquee: marquee 50s linear infinite;
 }
 
 @keyframes marquee {
@@ -71,17 +53,6 @@
   to { transform: translateX(-50%); }
 }
 
-@keyframes shimmer {
-  0%, 100% { opacity: 0.4; }
-  50% { opacity: 0.7; }
-}
-
-@keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 15px 2px rgba(90, 199, 213, 0.1); }
-  50% { box-shadow: 0 0 25px 6px rgba(90, 199, 213, 0.2); }
-}
-
-/* ── Base Styles ── */
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
@@ -89,62 +60,37 @@ html {
 }
 
 body {
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
-}
-
-/* ── Selection ── */
-::selection {
-  background-color: rgba(90, 199, 213, 0.3);
-  color: #F0F4F8;
-}
-
-/* ── Scrollbar ── */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
   background: var(--color-bg-primary);
+  color: var(--color-text-primary);
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--color-border-default);
-  border-radius: 3px;
+::selection {
+  background: rgba(59, 168, 182, 0.12);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-border-hover);
-}
-
-/* ── Focus Visible ── */
 *:focus-visible {
-  outline: 2px solid var(--color-brand-teal);
+  outline: 2px solid var(--color-accent-primary);
   outline-offset: 2px;
 }
 
-/* ── Brand Gradient Utility ── */
 .brand-gradient-text {
-  background: linear-gradient(135deg, #9C3C96, #5AC7D5, #00A76B);
+  background: linear-gradient(135deg, #3BA8B6, #00A76B);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .brand-gradient-bg {
-  background: linear-gradient(135deg, #9C3C96, #5AC7D5, #00A76B);
+  background: linear-gradient(135deg, #3BA8B6, #00A76B);
 }
 
-.brand-gradient-border {
-  border-image: linear-gradient(135deg, #9C3C96, #5AC7D5, #00A76B) 1;
-}
-
-/* ── Glass Effect ── */
 .glass {
-  background: rgba(22, 34, 54, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(30, 48, 72, 0.5);
+  background: rgba(250, 251, 252, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.6);
 }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E0; border-radius: 3px; }

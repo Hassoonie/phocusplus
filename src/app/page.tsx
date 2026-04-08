@@ -10,28 +10,13 @@ import { Newsletter } from "@/components/home/newsletter";
 export default function HomePage() {
   return (
     <>
-      {/* ATTENTION — Hero with value prop + social proof counter */}
       <Hero />
-
-      {/* TRUST — Immediate credibility strip */}
       <TrustBar />
-
-      {/* INTEREST — Show what's available with scarcity/anchoring */}
       <FeaturedProducts />
-
-      {/* AUTHORITY — Prove quality with COA data */}
       <CoaSpotlight />
-
-      {/* SOCIAL PROOF — Researcher testimonials */}
-      <Testimonials />
-
-      {/* RISK REVERSAL — Remove purchase anxiety */}
       <Guarantee />
-
-      {/* DESIRE — Loyalty incentive to register */}
+      <Testimonials />
       <LoyaltyTeaser />
-
-      {/* ACTION — Capture email for retargeting */}
       <Newsletter />
     </>
   );
